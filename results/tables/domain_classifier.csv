@@ -1,0 +1,7 @@
+ozellik_kumesi,n_ozellik,hastane_ayirt_auroc
+tum_ozellikler,147,0.9992309892882565
+yalniz_degerler (medyan doldurma),77,0.9990542621080819
+yalniz_eksiklik,70,0.9963008163717464
+yalniz_demografik,3,0.987277508153786
+yalniz_yas_cinsiyet,2,0.980952244702945
+"temel_vital_degerleri (HR,O2Sat,SBP,MAP,Resp,Temp; demografik yok)",18,0.9599008438381861

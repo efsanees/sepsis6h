@@ -1,0 +1,7 @@
+adim,A,B,toplam
+Tum YBU kayitlari,20336,20000,40336
+Yas >= 18,20336,19978,40314
+Ilk 3 saatte en az bir kayit satiri,17905,19643,37548
+YBU kaydi > 3 saat (landmark sonrasi izlem var),17905,19643,37548
+Sepsis baslangici <= 3. saat veya belirsiz degil,17715,19423,37138
+Sonuc pozitif (3 < t_sepsis <= 51),819,483,1302

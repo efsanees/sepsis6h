@@ -1,0 +1,3 @@
+hastane,hasta,satir,ICULOS_ilk_satir_1_orani,ICULOS_ilk_satir_maks,YBU_sure_saat_medyan,sepsisli_hasta,sepsis_orani,etiket_ilk_satirda_1,etiketi_0a_donen_hasta,t_sepsis_medyan,yas_min,yas_maks,Unit_bilinmiyor_orani,tekrarlayan_ICULOS_satiri(tum),ardisik_olmayan_ICULOS(tum)
+A,20336,790215,0.6313434303697876,304,40.0,1790,0.08802124311565697,203,0,35.5,18.11,89.0,0.4682336742722266,0,0
+B,20000,761995,0.9352,26,38.0,1142,0.0571,223,0,34.5,14.0,100.0,0.30475,0,0

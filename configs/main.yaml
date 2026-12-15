@@ -1,0 +1,63 @@
+# Ana deney konfigurasyonu. Tum sonuclar bu dosyadan uretilir.
+seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  results: results
+
+cohort:
+  window_h: 6          # gozlem penceresi: YBU'nun ilk W saati (ICULOS 1..W)
+  horizon_h: 48        # sonuc: W < t_sepsis <= W + H
+  gap_h: 0             # W < t_sepsis <= W + gap olan sepsisliler dislanir (duyarlilik analizi)
+  min_age: 18
+  late_sepsis: negative  # ufuk sonrasi sepsis: negative (ana) | exclude (duyarlilik)
+
+split:
+  test_frac: 0.25      # her hastanede hasta duzeyinde tabakali test orani
+
+features:
+  use_labs: true
+  use_missingness: true      # false: deger ozellikleri medyanla doldurulur, eksiklik ozellikleri cikarilir
+  only_missingness: false
+  use_site_proxies: false    # Unit1/Unit2 (EDA'da hastane vekili olup olmadigi kontrol edilir)
+
+cv_folds: 5
+early_stop_frac: 0.1
+
+tuning:
+  lgbm_trials: 40
+  grud_trials: 20       # GRU-D: %80/%20 ic ayrimla dogrulama log-kaybi
+  lr_C_grid: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+
+grud:
+  hidden: 64
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.00001
+  batch_size: 256
+  max_epochs: 60
+  patience: 6
+
+evaluation:
+  bootstrap: 1000
+  specificities: [0.90, 0.95]
+
+# D1 karar egrisi analizi (net fayda)
+dca:
+  thresholds: [0.005, 0.20, 0.005]   # esik olasiligi araligi: baslangic, bitis, adim
+  key_thresholds: [0.02, 0.05, 0.10] # tabloda %95 GA ile raporlanan esikler
+  recal_frac: 0.10                   # dis model: hedef dev'in %10'uyla kesisim guncelleme
+  recal_reps: 5
+
+# D2 tekrarli bolme: her bolmede LR ve LightGBM ayarlari yeniden aranir, GRU-D ana ayarlarla
+repeat:
+  n_splits: 10
+  seed_start: 1          # bolme tohumlari 1..10 (ana bolme: seed=42)
+  lgbm_trials: 40
+
+# D3 tasinabilirlik receti
+transport:
+  specificity: 0.90      # kaynak esigi; hedefte ayni alarm yuku korunur
+  recal_frac: 0.02       # kesisim guncelleme icin etiketli hedef orani
+  recal_reps: 5

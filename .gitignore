@@ -1,0 +1,16 @@
+# Veri ve buyuk ciktilar
+data/
+results/predictions/
+results/cache/
+*.log
+# Ortam
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# Telifli/ozel belgeler (makaleler, ders dosyalari) depoya girmez
+makaleler/
+*.pdf
+*.docx
+*.xlsx
+results_repro/

@@ -1,0 +1,44 @@
+# Tekrar uretim kontrolu: main.yaml ile ayni, ciktilar results_repro/ altina yazilir.
+# Ana deney konfigurasyonu. Tum sonuclar bu dosyadan uretilir.
+seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  results: results_repro
+
+cohort:
+  window_h: 6          # gozlem penceresi: YBU'nun ilk W saati (ICULOS 1..W)
+  horizon_h: 48        # sonuc: W < t_sepsis <= W + H
+  gap_h: 0             # W < t_sepsis <= W + gap olan sepsisliler dislanir (duyarlilik analizi)
+  min_age: 18
+  late_sepsis: negative  # ufuk sonrasi sepsis: negative (ana) | exclude (duyarlilik)
+
+split:
+  test_frac: 0.25      # her hastanede hasta duzeyinde tabakali test orani
+
+features:
+  use_labs: true
+  use_missingness: true      # false: deger ozellikleri medyanla doldurulur, eksiklik ozellikleri cikarilir
+  only_missingness: false
+  use_site_proxies: false    # Unit1/Unit2 (EDA'da hastane vekili olup olmadigi kontrol edilir)
+
+cv_folds: 5
+early_stop_frac: 0.1
+
+tuning:
+  lgbm_trials: 40
+  lr_C_grid: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+
+grud:
+  hidden: 64
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 0.00001
+  batch_size: 256
+  max_epochs: 60
+  patience: 6
+
+evaluation:
+  bootstrap: 1000
+  specificities: [0.90, 0.95]
